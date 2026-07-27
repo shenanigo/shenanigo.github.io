@@ -12,9 +12,13 @@ identity backend as everything else. I'm writing this one up because of how
 little it took to turn it into an oracle, and because the underlying mistake
 ... a response that changes depending on who you ask about ... is everywhere.
 
+## The flow
+
 The flow itself is simple. You submit a username, and if that account is
 dormant it lets you start reactivating it. The problem was in what it did with
 usernames that weren't dormant.
+
+## Three inputs, three answers
 
 Feed it something that isn't a real account and it tells you the username is
 unknown. Feed it a real account that's currently active and it tells you the
@@ -32,12 +36,16 @@ reactivation attempt, and which is the most likely to still be sitting on a
 weak or reused password. A flow that points at its own dormant accounts is
 handing over a target list.
 
+## No brake underneath
+
 Underneath it, the form had no meaningful brute-force protection. I could
 repeat the same invalid guess as often as I liked, no throttling, no lockout,
 no challenge. On its own that's a finding. Combined with an oracle that tells
 valid from invalid, it's the front half of a password-spraying run. There was a
 smaller embarrassment too: a generic, default-looking username resolved to a
 live account.
+
+## The token that wasn't a rate limit
 
 It's worth being precise about the one control that was present, because it's
 the kind of thing that gets logged as a mitigating factor when it isn't one.
@@ -64,6 +72,8 @@ the response changes with the account behind it, and a control the caller can
 simply read for itself was never going to fix that. Mistaking "there's a token"
 for "this can't be automated" is exactly how response oracles survive a test.
 
+## Disclosure
+
 None of this needed a list of usernames to prove. One request with a value I
 knew was invalid, one against my own account, and the difference between the two
 responses is the whole finding. Sweeping real users would have added no
@@ -72,6 +82,8 @@ evidence, just other people's account states sitting in my notes for no reason
 request/response pairs and a description of the three states. I've left out the
 organisation, the endpoint and the real response wording here, and I kept
 nothing beyond my own test requests.
+
+## Takeaway
 
 The lesson is the same shape as most enumeration bugs: an authentication flow
 should answer the same way regardless of which account is behind the input.
