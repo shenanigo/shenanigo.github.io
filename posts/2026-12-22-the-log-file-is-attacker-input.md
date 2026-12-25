@@ -37,4 +37,4 @@ No finding doesn't mean clean.
 
 Treat evidence as hostile input. Render it as text, keep it local, decode before you match, and say plainly what your tool can't see.
 
-`LogLens` is [here](https://shenanigo.github.io/loglens/), and the code is on [GitHub](https://github.com/shenanigo/loglens). There's a sample button if you don't have a log handy.
+`LogLens` is [here](https://shenanigo.github.io/lens/log/), and the code is on [GitHub](https://github.com/shenanigo/lens/tree/main/log). There's a sample button if you don't have a log handy.
