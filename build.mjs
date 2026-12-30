@@ -90,7 +90,8 @@ function postPage(p) {
     <a class="nav-logo" href="/">&gt;_ shenanigo</a>
     <a class="navlink" href="/">about</a>
     <a class="navlink active" href="/#writing">writing</a>
-    <button class="theme-toggle" title="Toggle light/dark mode" onclick="localStorage.setItem('theme', document.documentElement.classList.toggle('light') ? 'light' : 'dark')">☀</button>
+    <button class="theme-toggle" title="Toggle light/dark mode" onclick="localStorage.setItem('theme', document.documentElement.classList.toggle('light') ? 'light' : 'dark'); this.textContent = localStorage.getItem('theme') === 'light' ? '☾' : '☀'">☀</button>
+    <script>if (document.documentElement.classList.contains('light')) document.currentScript.previousElementSibling.textContent = '☾';</script>
   </nav>
   <div class="content">
     <article class="post-content">
