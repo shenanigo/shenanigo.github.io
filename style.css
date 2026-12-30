@@ -162,3 +162,9 @@ nav a.navlink, .nav-logo { text-decoration: none; }
   .post-item { grid-template-columns: 1fr; }
   footer { flex-direction: column; gap: 4px; }
 }
+
+/* CV */
+.cv-item { margin-bottom: 26px; }
+.cv-when { font-size: 12px; color: var(--dim); }
+.cv-title { font-size: 14px; font-weight: 700; color: var(--bright); }
+.cv-org { font-size: 13px; color: var(--text); margin-bottom: 6px; }

@@ -53,7 +53,7 @@ function readingStats(body) {
   return { words: `${words} words`, mins: `${mins} min read` };
 }
 
-const SITE = 'https://shenanigo.github.io';
+const SITE = 'https://christianrageth.ch';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -73,7 +73,7 @@ function postPage(p) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${esc(p.title)} · shenanigo</title>
+<title>${esc(p.title)} · Christian Rageth</title>
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
@@ -87,8 +87,9 @@ function postPage(p) {
 <body>
 <div class="site-wrap">
   <nav id="nav">
-    <a class="nav-logo" href="/">&gt;_ shenanigo</a>
+    <a class="nav-logo" href="/">&gt;_ christianrageth</a>
     <a class="navlink" href="/">about</a>
+    <a class="navlink" href="/#cv">cv</a>
     <a class="navlink active" href="/#writing">writing</a>
     <button class="theme-toggle" title="Toggle light/dark mode" onclick="localStorage.setItem('theme', document.documentElement.classList.toggle('light') ? 'light' : 'dark'); this.textContent = localStorage.getItem('theme') === 'light' ? '☾' : '☀'">☀</button>
     <script>if (document.documentElement.classList.contains('light')) document.currentScript.previousElementSibling.textContent = '☾';</script>
@@ -103,8 +104,8 @@ function postPage(p) {
   </div>
 </div>
 <footer>
-  <span>© 2026 Shenanigo · posts <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license" style="color:inherit">CC BY 4.0</a></span>
-  <span>&gt;_ shenanigo</span>
+  <span>© 2026 Christian Rageth · posts <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license" style="color:inherit">CC BY 4.0</a></span>
+  <span>&gt;_ christianrageth</span>
 </footer>
 </body>
 </html>
