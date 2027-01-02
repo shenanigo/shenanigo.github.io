@@ -74,6 +74,7 @@ function postPage(p) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(p.title)} · Christian Rageth</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="description" content="${esc(p.description)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
@@ -165,7 +166,7 @@ fs.writeFileSync(path.join(OUT_DIR, 'sitemap.xml'),
   urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>\n`).join('') + '</urlset>\n');
 
 // Copy static files into public/. Add more names/dirs here if your site grows.
-const STATIC_FILES = ['index.html', 'pfp.png', 'favicon.ico', 'style.css', 'robots.txt', 'CNAME', '.nojekyll'];
+const STATIC_FILES = ['index.html', 'pfp.png', 'favicon.ico', 'favicon.svg', 'style.css', 'robots.txt', 'CNAME', '.nojekyll'];
 for (const f of STATIC_FILES) {
   const src = path.join(ROOT, f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT_DIR, f));
